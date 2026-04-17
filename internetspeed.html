@@ -1,35 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
-
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-        <title>Document</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="recharge.css">
-        <link rel="stylesheet" href="internetspeed.css">
-       
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AiCom | Network Diagnosis & Speed</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="Front.css">
 </head>
+
 <body>
-    <div class="internet">
-        <header class="header-container">
-            <div class="header-content">
-              <a href="Front.html"><img id="header-logo" src="logo/logo-no-background.png" style="margin-left:50px;" /></a>
-              
-            </div>
-          </header>
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
 
-   
-          
-        <div style="text-align:right;">
-            <div style="min-height:360px;">
-                <div class="wifi">
-                    <iframe  id="wifi-main"src="https://www.metercustom.net/plugin/?th=w"></iframe>
-                </div>
-            </div>
-        </div>
-
+  <!-- Main Navbar -->
+  <nav class="main-navbar glass-panel sticky-nav">
+    <div class="container flex-between nav-wrapper">
+      <div class="logo">
+        <a href="Front.html">
+          <img class="logoimg" src="logo/logo-no-background.png" alt="AiCom Logo" onerror="this.src=''; this.alt='AiCom'">
+        </a>
+      </div>
+      <ul id="menuList" class="nav-links flex">
+        <li><a href="prepaid.html" class="hover-underline">Plans</a></li>
+        <li><a href="mobile-recharge.html" class="hover-underline">Recharge</a></li>
+        <li><a href="internetspeed.html" class="hover-underline" style="color:var(--neon-cyan)">Net Speed</a></li>
+        <li><a href="customer.html" class="hover-underline">Help Desk</a></li>
+        <li><a href="login.html" class="btn-neon">Login <i class="fa-solid fa-arrow-right"></i></a></li>
+      </ul>
+      <div class="menu-icon" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </div>
     </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container mt-5 mb-5">
+    <div class="text-center mb-5">
+      <div class="badge-glow mb-2">Powered by AiCom Network Brain</div>
+      <h1>Live <span class="text-gradient">Speed & Diagnostics</span></h1>
+      <p>Test your latency, download, and upload speeds instantly on our 5G architecture.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Speed Meter -->
+      <div class="col-lg-8">
+        <div class="glass-panel text-center p-4 h-100" style="min-height: 500px;">
+          <h4 class="mb-4 text-white">Interactive Speedometer</h4>
+          <div class="rounded-4 overflow-hidden" style="background: rgba(0,0,0,0.4); padding: 10px; border: 1px solid rgba(255,255,255,0.1);">
+             <iframe id="wifi-main" src="https://www.metercustom.net/plugin/?th=w" style="width: 100%; height: 400px; border: none; filter: hue-rotate(240deg) brightness(80%);"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Diagnostics Hub -->
+      <div class="col-lg-4">
+        <div class="glass-panel p-4 h-100 d-flex flex-column">
+          <h4 class="mb-4">AI <span class="text-gradient">Network Analysis</span></h4>
+          
+          <div class="d-flex align-items-center gap-3 mb-4 p-3 rounded" style="background: rgba(0, 242, 254, 0.1); border-left: 3px solid var(--neon-cyan);">
+            <i class="fa-solid fa-microchip fa-2x" style="color: var(--neon-cyan);"></i>
+            <div>
+              <h6 class="mb-0 text-white">Status: Optimal</h6>
+              <small class="text-muted">No outages detected in your zone.</small>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-3 mb-4 p-3 rounded" style="background: rgba(255, 0, 127, 0.1); border-left: 3px solid var(--neon-magenta);">
+            <i class="fa-solid fa-tower-cell fa-2x" style="color: var(--neon-magenta);"></i>
+            <div>
+              <h6 class="mb-0 text-white">Nearest Tower</h6>
+              <small class="text-muted">Sector 14 (Signal Strength: 98%)</small>
+            </div>
+          </div>
+
+          <!-- Future AI component placeholder -->
+          <div class="glass-card mt-auto text-center p-3" style="border: 1px dashed var(--neon-purple);">
+            <i class="fa-solid fa-wand-magic-sparkles mb-2" style="font-size: 1.5rem; color: var(--neon-purple);"></i>
+            <h6>Need More Speed?</h6>
+            <p class="small text-muted mb-3">Our AI can analyze your usage and suggest a router optimization routine.</p>
+            <button class="btn-neon w-100 py-2" style="font-size: 0.9rem;">Run Deep Scan</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer pt-5 pb-3 glass-panel-footer mt-auto">
+    <div class="container text-center"><p class="text-muted"><small>&copy; 2026 AiCom.</small></p></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function toggleMenu(){
+        let menuList = document.getElementById("menuList");
+        if(menuList.style.maxHeight === "0px" || !menuList.style.maxHeight) {
+            menuList.style.maxHeight = "350px";
+            menuList.style.padding = "20px 0";
+        } else {
+            menuList.style.maxHeight = "0px";
+            menuList.style.padding = "0";
+        }
+    }
+  </script>
 </body>
 </html>

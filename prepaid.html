@@ -1,301 +1,427 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Document</title>
-  <link href="prepaid.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
-    <script src="prepaid.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AiCom | Explore Plans</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="Front.css">
+  
+  <!-- Inline styles specifically for the cards layout over-riding bootstrap where needed -->
+  <style>
+    .plan-card { display: flex; flex-direction: column; justify-content: space-between; height: 100%; position: relative; overflow: hidden; }
+    .plan-price { font-size: 2.5rem; font-weight: 700; line-height: 1; }
+    .plan-rupee { font-size: 1.5rem; vertical-align: super; }
+    .plan-category-pill { position: absolute; top: -1px; right: 20px; background: rgba(0, 242, 254, 0.15); border: 1px solid var(--neon-cyan); border-top: none; color: var(--neon-cyan); padding: 5px 15px; border-radius: 0 0 10px 10px; font-size: 0.8rem; font-weight: 600; }
+    .ott-icons img { width: 28px; border-radius: 50%; opacity: 0.8; filter: grayscale(50%); transition: 0.3s; margin-right: 5px; }
+    .plan-card:hover .ott-icons img { opacity: 1; filter: grayscale(0%); }
+    .nav-pills .nav-link { color: var(--text-muted); border-radius: 50px; padding: 8px 20px; margin: 0 5px; font-weight: 500; transition: all 0.3s; border: 1px solid transparent; }
+    .nav-pills .nav-link.active, .nav-pills .nav-link:hover { background: rgba(255, 255, 255, 0.1); color: white; border-color: rgba(255, 255, 255, 0.2); }
+  </style>
 </head>
 
 <body>
-  <header class="header-container">
-    <div class="header-content">
-      <a href="Front.html"><img id="header-logo" src="logo/logo-no-background.png"  /></a>
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orb orb-1" style="height: 40vw; top: -20%;"></div>
+
+  <nav class="main-navbar glass-panel sticky-nav">
+    <div class="container flex-between nav-wrapper">
+      <div class="logo">
+        <a href="Front.html"><img class="logoimg" src="logo/logo-no-background.png" alt="AiCom Logo"></a>
+      </div>
+      <ul id="menuList" class="nav-links flex">
+        <li><a href="prepaid.html" class="hover-underline" style="color:var(--neon-cyan)">Plans</a></li>
+        <li><a href="mobile-recharge.html" class="hover-underline">Recharge</a></li>
+        <li><a href="internetspeed.html" class="hover-underline">Net Speed</a></li>
+        <li><a href="customer.html" class="hover-underline">Help Desk</a></li>
+        <li><a href="login.html" class="btn-neon">Login <i class="fa-solid fa-arrow-right"></i></a></li>
+      </ul>
+      <div class="menu-icon" onclick="toggleMenu()"><i class="fa-solid fa-bars-staggered"></i></div>
+    </div>
+  </nav>
+
+  <!-- Hero Section for Plans -->
+  <div class="container mt-5">
+    <div class="glass-panel p-5 text-center mb-5" style="background: url('https://www.iiconsortium.org/wp-content/uploads/sites/2/2022/03/internet-digital-concept.jpg') center/cover; position: relative;">
+      <div style="position: absolute; inset: 0; background: rgba(15,16,21,0.85); backdrop-filter: blur(8px); border-radius: 20px;"></div>
+      <div style="position: relative; z-index: 1;">
+         <div class="badge-glow mb-3">5G Ready</div>
+         <h1>Browse Next-Gen <br><span class="text-gradient">Mobile Plans</span></h1>
+         <p class="mt-3 mw-75 mx-auto">Explore our curated 5G plans. Choose what fits your digital lifestyle perfectly.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mb-5">
+    
+    <!-- Tab Navigation -->
+    <ul class="nav nav-pills justify-content-center mb-5 flex-wrap" id="pills-tab" role="tablist">
+      <li class="nav-item mb-2" role="presentation"><button class="nav-link active" id="pills-data-tab" data-bs-toggle="pill" data-bs-target="#pills-data" type="button" role="tab">Daily Data</button></li>
+      <li class="nav-item mb-2" role="presentation"><button class="nav-link" id="pills-unlimited-tab" data-bs-toggle="pill" data-bs-target="#pills-unlimited" type="button" role="tab">Truly Unlimited</button></li>
+      <li class="nav-item mb-2" role="presentation"><button class="nav-link" id="pills-talktime-tab" data-bs-toggle="pill" data-bs-target="#pills-talktime" type="button" role="tab">Top-up Vouchers</button></li>
+      <li class="nav-item mb-2" role="presentation"><button class="nav-link" id="pills-custom-tab" data-bs-toggle="pill" data-bs-target="#pills-custom" type="button" role="tab" style="color:var(--neon-purple); border-color:var(--neon-purple);">AI Custom Plan <i class="fa-solid fa-wand-magic-sparkles ms-1"></i></button></li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="pills-tabContent">
       
-    </div>
-  </header>
-  <div class="main-content">
-    <div class="left-container">
-      <div class="left-container-header">
-        <h1>Browse Mobile Recharge&nbsp; Plans</h1>
+      <!-- DATA TAB -->
+      <div class="tab-pane fade show active" id="pills-data" role="tabpanel">
+        <h4 class="mb-4 text-center text-gradient">Extra Data Add-ons</h4>
+        <div class="row g-4 justify-content-center">
+          
+          <div class="col-md-6 col-lg-4">
+            <div class="glass-card plan-card hover-lift text-start p-4">
+              <div class="plan-category-pill">Booster</div>
+              <div class="mb-3 text-white">
+                <span class="plan-rupee">₹</span><span class="plan-price">49</span>
+              </div>
+              <h5 class="text-white mb-4">Unlimited True 5G Data</h5>
+              <div class="d-flex justify-content-between mb-2">
+                <small class="text-muted">VALIDITY</small>
+                <span class="text-white font-weight-bold">Existing Plan</span>
+              </div>
+              <div class="d-flex justify-content-between mb-4">
+                <small class="text-muted">DATA</small>
+                <span class="text-white font-weight-bold">5 GB</span>
+              </div>
+              <button class="btn-gradient w-100">Recharge</button>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="glass-card plan-card hover-lift text-start p-4 border-primary" style="border-color: var(--neon-cyan) !important;">
+              <div class="plan-category-pill" style="background:var(--neon-cyan); color:#000;">Popular</div>
+              <div class="mb-3 text-white">
+                <span class="plan-rupee">₹</span><span class="plan-price">99</span>
+              </div>
+              <h5 class="text-white mb-4">Unlimited True 5G Data</h5>
+              <div class="d-flex justify-content-between mb-2">
+                <small class="text-muted">VALIDITY</small>
+                <span class="text-white font-weight-bold">Existing Plan</span>
+              </div>
+              <div class="d-flex justify-content-between mb-4">
+                <small class="text-muted">DATA</small>
+                <span class="text-white font-weight-bold">10 GB</span>
+              </div>
+              <button class="btn-gradient w-100">Recharge</button>
+            </div>
+          </div>
+
+        </div>
       </div>
-      <div class="left-comntainer-banner">
-        <img id="left-banner" src="https://www.iiconsortium.org/wp-content/uploads/sites/2/2022/03/internet-digital-concept.jpg" />
-      </div>
-    </div>
-    <div class="right-container">
-      <div class="right-container-nav">
-        <div class="right-nav">
-          <div class="right-nav-tab" class="active"><a href="">Data</a></div>
-          <div class="right-nav-tab" class="active">
-            <a href="#Truely-Unlimited">Truly Unlimited</a>
+
+      <!-- TRULY UNLIMITED TAB -->
+      <div class="tab-pane fade" id="pills-unlimited" role="tabpanel">
+         <div class="row g-4 justify-content-center">
+          <!-- Card 1 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="glass-card plan-card hover-lift text-start p-4">
+              <div class="mb-3 text-white">
+                <span class="plan-rupee">₹</span><span class="plan-price">799</span>
+              </div>
+              <h5 class="text-white mb-4">Value 5G Plan</h5>
+              <div class="d-flex justify-content-between mb-2">
+                <small class="text-muted">VALIDITY</small>
+                <span class="text-white font-weight-bold">84 Days</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <small class="text-muted">DATA</small>
+                <span class="text-white font-weight-bold">1.5 GB / Day</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <small class="text-muted">PERKS</small>
+                <div class="ott-icons">
+                  <span class="badge bg-dark border" style="border-color: rgba(255,255,255,0.2) !important;">Music + TV</span>
+                </div>
+              </div>
+              <button class="btn-gradient w-100">Recharge</button>
+            </div>
           </div>
-          <div class="right-nav-tab" class="active">
-            <a href="">Talktime (top up voucher)</a>
-          </div>
-          <div class="right-nav-tab" class="active">
-            <a href="">Internationl Roaming</a>
-          </div>
-          <div class="right-nav-tab" class="active">
-            <a href="">Circket packs</a>
-          </div>
-          <div class="right-nav-tab" class="active">
-            <a href="">Vouchers</a>
-          </div>
-          <div class="right-nav-tab" class="active">
-            <a href="#Coustomizable">Coustomizable Plans</a>
+
+          <!-- Card 2 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="glass-card plan-card hover-lift text-start p-4" style="background: rgba(255, 0, 127, 0.05); border-color: rgba(255, 0, 127, 0.2);">
+              <div class="plan-category-pill" style="color:var(--neon-magenta); border-color:var(--neon-magenta);">Annual Best</div>
+              <div class="mb-3 text-white">
+                <span class="plan-rupee">₹</span><span class="plan-price">3999</span>
+              </div>
+              <h5 class="text-white mb-4">Premium Ultimate 5G</h5>
+              <div class="d-flex justify-content-between mb-2">
+                <small class="text-muted">VALIDITY</small>
+                <span class="text-white font-weight-bold">365 Days</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <small class="text-muted">DATA</small>
+                <span class="text-white font-weight-bold">2.5 GB / Day</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <small class="text-muted">OTT APPS</small>
+                <div class="ott-icons">
+                  <img src="https://img.icons8.com/color/48/000000/netflix-desktop-app.png" alt="Netflix" />
+                  <img src="https://img.icons8.com/color/48/000000/amazon-prime-video.png" alt="Prime" />
+                </div>
+              </div>
+              <button class="btn-gradient w-100">Recharge</button>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="container-card">
-        <section id="Data">
-          <div class="card-head">Data</div>
-
-          <div class="card">
-            <div class="card-left">
-              <h1>&#8377;14</h1>
-              <span>UNLIMITED TRUE 5G DATA</span>
-              <p>
-                <a href="#" style="color: #007bff; text-decoration: none">View details</a>
-              </p>
+      <!-- TOP UP VOUCHERS -->
+      <div class="tab-pane fade" id="pills-talktime" role="tabpanel">
+        <h4 class="text-center mb-4">Top-Up Wallets</h4>
+        <!-- Content same structure as data but with Talktime variables -->
+         <div class="row g-4 justify-content-center">
+            <div class="col-md-6 col-lg-4">
+              <div class="glass-card p-4">
+                <h3 class="text-white mb-3">₹ 100</h3>
+                <p class="text-muted mb-4">Get ₹81.75 Talktime. No validity restrictions applied.</p>
+                <button class="btn-outline-neon w-100">Buy Voucher</button>
+              </div>
             </div>
-            <div class="details">
-              <span>VALIDITY</span>
-              <p>Existing Plan</p>
-
-              <span>DATA</span>
-              <p>1GB</p>
+            <div class="col-md-6 col-lg-4">
+              <div class="glass-card p-4">
+                <h3 class="text-white mb-3">₹ 500</h3>
+                <p class="text-muted mb-4">Get ₹423.70 Talktime. No validity restrictions applied.</p>
+                <button class="btn-outline-neon w-100">Buy Voucher</button>
+              </div>
             </div>
+         </div>
+      </div>
 
-            <button class="card-button">Pay</button>
+      <!-- CUSTOMIZABLE PLAN (AI Hook) -->
+      <div class="tab-pane fade" id="pills-custom" role="tabpanel">
+        <div class="glass-panel p-4 p-md-5 max-w-md mx-auto" style="max-width: 650px; border-color: var(--neon-purple); background: rgba(112, 0, 255, 0.05);">
+          
+          <div id="aiQuizContainer">
+              <div class="text-center mb-4">
+                <i class="fa-solid fa-bolt fa-3x mb-3" style="color: var(--neon-cyan); filter: drop-shadow(0 0 10px rgba(0,242,254,0.6));"></i>
+                <h3 class="text-white">AI Plan Finder</h3>
+                <p class="text-muted">3 aasan sawaal, aur AI dhoondega aapke liye sabse BEST plan!</p>
+              </div>
+              
+              <!-- STEP 1 -->
+              <div id="q-step-1" class="quiz-step text-center">
+                  <h5 class="text-white mb-4">1. Aapko rozana kitna internet chahiye?</h5>
+                  <div class="d-flex flex-column gap-3">
+                     <button class="btn btn-outline-info w-100 py-3 text-white glass-input text-start ps-4" onclick="nextStep(1, '1gb')">
+                        <i class="fa-solid fa-battery-quarter me-3"></i> Basic (1-1.5 GB/Day)
+                     </button>
+                     <button class="btn btn-outline-info w-100 py-3 text-white glass-input text-start ps-4" onclick="nextStep(1, '2gb')">
+                        <i class="fa-solid fa-battery-half me-3"></i> Moderate (2-3 GB/Day)
+                     </button>
+                     <button class="btn btn-outline-info w-100 py-3 text-white glass-input text-start ps-4" onclick="nextStep(1, 'unlimited')">
+                        <i class="fa-solid fa-battery-full me-3"></i> Heavy & Gaming (Unlimited 5G)
+                     </button>
+                  </div>
+              </div>
+
+              <!-- STEP 2 -->
+              <div id="q-step-2" class="quiz-step text-center d-none">
+                  <h5 class="text-white mb-4">2. Kya aapko Netflix / Amazon Prime chahiye?</h5>
+                  <div class="d-flex flex-column gap-3">
+                     <button class="btn btn-outline-info w-100 py-3 text-white glass-input text-start ps-4" onclick="nextStep(2, 'none')">
+                        <i class="fa-solid fa-phone me-3"></i> Nahi, sirf Calling aur Data kaafi hai
+                     </button>
+                     <button class="btn btn-outline-info w-100 py-3 text-white glass-input text-start ps-4" onclick="nextStep(2, 'music')">
+                        <i class="fa-solid fa-music me-3"></i> Haan, Music aur AiCom TV apps chahiye
+                     </button>
+                     <button class="btn btn-outline-info w-100 py-3 text-white glass-input text-start ps-4" onclick="nextStep(2, 'premium')">
+                        <i class="fa-solid fa-clapperboard me-3"></i> Haan bhai, Netflix & Prime zaroori hai!
+                     </button>
+                  </div>
+                  <button class="btn btn-link text-muted mt-3" onclick="prevStep(1)">&laquo; Back</button>
+              </div>
+
+              <!-- STEP 3 -->
+              <div id="q-step-3" class="quiz-step text-center d-none">
+                  <h5 class="text-white mb-4">3. Aapka monthly budget kitna hai?</h5>
+                  <div class="d-flex flex-column gap-3">
+                     <button class="btn btn-outline-info w-100 py-3 text-white glass-input text-start ps-4" onclick="nextStep(3, 'budget')">
+                        <i class="fa-solid fa-wallet me-3"></i> Sasta (Under ₹300)
+                     </button>
+                     <button class="btn btn-outline-info w-100 py-3 text-white glass-input text-start ps-4" onclick="nextStep(3, 'mid')">
+                        <i class="fa-solid fa-money-bill-wave me-3"></i> Medium (₹300 - ₹599)
+                     </button>
+                     <button class="btn btn-outline-info w-100 py-3 text-white glass-input text-start ps-4" onclick="nextStep(3, 'premium')">
+                        <i class="fa-solid fa-sack-dollar me-3"></i> Premium (₹600+)
+                     </button>
+                  </div>
+                  <button class="btn btn-link text-muted mt-3" onclick="prevStep(2)">&laquo; Back</button>
+              </div>
           </div>
 
-          <!-- Card 2 -->
-          <div class="card">
-            <div class="card-left">
-              <h1>&#8377; 49</h1>
-              <span>UNLIMITED TRUE 5G DATA</span>
-              <p>
-                <a href="#" style="color: #007bff; text-decoration: none">View details</a>
-              </p>
-            </div>
-            <div class="details">
-              <span>VALIDITY</span>
-              <p>Existing Plan</p>
-
-              <span>DATA</span>
-              <p>5GB</p>
-            </div>
-
-            <button class="card-button">Pay</button>
+          <!-- Loading State for AI calculation -->
+          <div id="aiLoadingState" class="text-center mt-4 d-none">
+             <div class="spinner-border" style="color: var(--neon-purple); width: 3rem; height: 3rem;" role="status"></div>
+             <p class="mt-3 text-info" id="aiTypingText" style="font-weight: 500; font-family: monospace;">AI is analyzing your behavior...</p>
           </div>
 
-          <!-- Card 3 -->
-          <div class="card">
-            <div class="card-left">
-              <h1>&#8377; 99</h1>
-              <span>UNLIMITED TRUE 5G DATA</span>
-              <p>
-                <a href="#" style="color: #007bff; text-decoration: none">View details</a>
-              </p>
-            </div>
-            <div class="details">
-              <span>VALIDITY</span>
-              <p>Existing Plan</p>
-
-              <span>DATA</span>
-              <p>10GB</p>
-            </div>
-
-            <button class="card-button">Pay</button>
-          </div>
-        </section>
-
-        <section id="Truely-Unlimited">
-          <div class="card-head">Truely Unlimited</div>
-
-          <div class="card">
-            <div class="card-left">
-              <h1>&#8377;3999</h1>
-              <span>UNLIMITED TRUE 5G DATA</span>
-              <p>
-                <a href="#" style="color: #007bff; text-decoration: none">View details</a>
-              </p>
-            </div>
-            <div class="details">
-              <span>VALIDITY</span>
-              <p>365 Days</p>
-
-              <span>DATA</span>
-              <p>2GB / Day</p>
-
-              <span>SUBSCRIPTIONS</span>
-              <div class="subscriptions">
-                <img src="https://img.icons8.com/color/48/000000/film-reel.png" alt="Subscription 1" />
-                <img src="https://img.icons8.com/color/48/000000/video.png" alt="Subscription 2" />
+          <!-- Dynamic Result Display Container -->
+          <div id="aiResultCard" class="mt-2 d-none">
+             <div class="text-center mb-3">
+               <h4 class="text-gradient">Best Match Found!</h4>
+             </div>
+             <div class="glass-card p-4 text-center mx-auto" style="border: 2px solid var(--neon-purple); background: linear-gradient(135deg, rgba(112,0,255,0.1), rgba(0,242,254,0.05)); position:relative; overflow:hidden;">
+                <!-- Glowing corner effect -->
+                <div style="position:absolute; top:-30px; right:-30px; width:100px; height:100px; background:var(--neon-purple); filter:blur(40px); z-index:0;"></div>
                 
-              </div>
-            </div>
-
-            <button class="card-button">Pay</button>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="card">
-            <div class="card-left">
-              <h1>&#8377; 1599</h1>
-              <span>UNLIMITED TRUE 5G DATA</span>
-              <p>
-                <a href="#" style="color: #007bff; text-decoration: none">View details</a>
-              </p>
-            </div>
-            <div class="details">
-              <span>VALIDITY</span>
-              <p>180 Days</p>
-
-              <span>DATA</span>
-              <p>1.5 / Day</p>
-
-
-              <span>SUBSCRIPTIONS</span>
-              <div class="subscriptions">
-                <img src="https://img.icons8.com/color/48/000000/film-reel.png" alt="Subscription 1" />
-                <img src="https://img.icons8.com/color/48/000000/video.png" alt="Subscription 2" />
-                
-              </div>
-            </div>
-
-            <button class="card-button">Pay</button>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="card">
-            <div class="card-left">
-              <h1>&#8377; 799</h1>
-              <span>UNLIMITED TRUE 5G DATA</span>
-              <p>
-                <a href="#" style="color: #007bff; text-decoration: none">View details</a>
-              </p>
-            </div>
-            <div class="details">
-              <span>VALIDITY</span>
-              <p>84 Days</p>
-
-              <span>DATA</span>
-              <p>1.5 / Day</p>
-
-
-              <span>SUBSCRIPTIONS</span>
-              <div class="subscriptions">
-                <img src="https://img.icons8.com/color/48/000000/film-reel.png" alt="Subscription 1" />
-
-              </div>
-
-            </div>
-
-            <button class="card-button">Pay</button>
-          </div>
-        </section>
-
-        <section id="Talktime-(top up voucher)">
-          <div class="card-head">Talktime (top up voucher)</div>
-
-          <div class="card">
-            <div class="card-left">
-              <h1>&#8377; 1000</h1>
-              <span></span>
-              <p>
-                <a href="#" style="color: #007bff; text-decoration: none">View details</a>
-              </p>
-            </div>
-            <div class="details">
-
-              <span>Talktime</span>
-              <p>₹4237.7</p>
-              <span>VALIDITY</span>
-              <p>N/A</p>
-             </div>
-
-            <button class="card-button">Pay</button>
-          </div>
-          <div class="card">
-            <div class="card-left">
-              <h1>&#8377; 600</h1>
-              <span></span>
-              <p>
-                <a href="#" style="color: #007bff; text-decoration: none">View details</a>
-              </p>
-            </div>
-            <div class="details">
-
-              <span>Talktime</span>
-              <p>₹420</p>
-              <span>VALIDITY</span>
-              <p>N/A</p>
-             </div>
-
-            <button class="card-button">Pay</button>
-          </div>
-          <div class="card">
-            <div class="card-left">
-              <h1>&#8377; 100</h1>
-              <span></span>
-              <p>
-                <a href="#" style="color: #007bff; text-decoration: none">View details</a>
-              </p>
-            </div>
-            <div class="details">
-
-              <span>Talktime</span>
-              <p>₹67.8</p>
-              <span>VALIDITY</span>
-              <p>N/A</p>
-             </div>
-
-            <button class="card-button">Pay</button>
-          </div>
-        </section>
-
-        <section id="Coustomizable">
-          <div class="card-head">By Your Choice</div>
-
-          <form>
-            <div class="card" id="by-choice">
-              <div class="card-left">
-                <div class="form-group">
-                  <label for="net">1-2GB/Day (Talktime Unlimited)</label>
-                  <input  type="number" class="form-control input" style="margin:5px 0px; width: 100px;" id="net" aria-describedby="emailHelp" min="1" max="2" >
-                  <label for="Validity" >Validity</label>
-                  <input type="number" class="form-control input" style="margin:8px 0px  8px 0px ; width: 100px;" id="Validity"  min="1" max="20" >
+                <div class="position-relative" style="z-index:1;">
+                    <div class="badge bg-dark border mb-3" style="color:var(--neon-cyan); border-color:var(--neon-cyan)!important;" id="aiPlanName">AI Recommended Plan</div>
+                    <h2 class="text-white mb-3" style="text-shadow: 0 0 10px rgba(255,255,255,0.5);"><span class="fs-4 text-muted">₹ </span><span id="aiFinalPrice" style="font-size:3.5rem; font-weight:800;">---</span></h2>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-2 px-3 border-bottom pb-2" style="border-color: rgba(255,255,255,0.1)!important;">
+                      <span class="text-white"><i class="fa-solid fa-database me-2 text-muted"></i>Data Quota</span>
+                      <span class="text-info fw-bold" id="resData">--</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2 px-3 border-bottom pb-2" style="border-color: rgba(255,255,255,0.1)!important;">
+                      <span class="text-white"><i class="fa-regular fa-clock me-2 text-muted"></i>Validity</span>
+                      <span class="text-white fw-bold" id="resValidity">--</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-4 px-3">
+                      <span class="text-white"><i class="fa-solid fa-star me-2 text-muted"></i>OTT & Perks</span>
+                      <span class="fw-bold text-end" id="resFeatures" style="color: var(--neon-magenta); font-size:0.95rem;">--</span>
+                    </div>
+                    <button class="btn-gradient w-100" style="background: linear-gradient(135deg, #7000ff, #00f2fe);">Recharge Now</button>
+                    <button class="btn btn-link text-muted mt-3 text-decoration-none" onclick="resetAIQuiz()"><i class="fa-solid fa-rotate-left me-1"></i> Retake Quiz</button>
                 </div>
-               
-              </div>
-              <div class="details">
-                <div class="form-group">
-                  <label for="Amount" >Amount to pay</label>
-                  <p class="form-control input" style="margin:8px 0px  8px 0px ; width: 100px;height:40px;" id="Amount" ></p>
-                </div>
-  
-                <button class="card-button"  id="checkamount" >Total Amount</button>
-                
-               </div>
-              <button class="card-button" type="submit" id="payrupee" >Pay</button>
-            </div>
-          </form>
-        </section>
+             </div>
+          </div>
+        </div>
       </div>
 
     </div>
-
   </div>
-<script src="Front.js">
 
-</script>
+  <footer class="footer pt-5 pb-3 glass-panel-footer mt-auto">
+    <div class="container text-center"><p class="text-muted"><small>&copy; 2026 AiCom.</small></p></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="prepaid.js"></script>
+  <script>
+    function toggleMenu(){
+        let menuList = document.getElementById("menuList");
+        if(menuList.style.maxHeight === "0px" || !menuList.style.maxHeight) {
+             menuList.style.maxHeight = "350px"; menuList.style.padding = "20px 0";
+        } else { menuList.style.maxHeight = "0px"; menuList.style.padding = "0"; }
+    }
+
+    // Interactive AI Quiz Logic
+    let userAnswers = { data: '', ott: '', budget: '' };
+
+    function nextStep(currentStep, value) {
+        if(currentStep === 1) userAnswers.data = value;
+        if(currentStep === 2) userAnswers.ott = value;
+        if(currentStep === 3) userAnswers.budget = value;
+
+        document.getElementById(`q-step-${currentStep}`).classList.add('d-none');
+        
+        if(currentStep < 3) {
+            document.getElementById(`q-step-${currentStep + 1}`).classList.remove('d-none');
+        } else {
+            document.getElementById('aiQuizContainer').classList.add('d-none');
+            generateAIRecommendation();
+        }
+    }
+
+    function prevStep(step) {
+        document.getElementById(`q-step-${step + 1}`).classList.add('d-none');
+        document.getElementById(`q-step-${step}`).classList.remove('d-none');
+    }
+    
+    function resetAIQuiz() {
+        document.getElementById('aiResultCard').classList.add('d-none');
+        document.getElementById('aiQuizContainer').classList.remove('d-none');
+        document.getElementById('q-step-1').classList.remove('d-none');
+        document.getElementById('q-step-2').classList.add('d-none');
+        document.getElementById('q-step-3').classList.add('d-none');
+        userAnswers = { data: '', ott: '', budget: '' };
+    }
+
+    function generateAIRecommendation() {
+      // Show loading UI
+      document.getElementById('aiLoadingState').classList.remove('d-none');
+      
+      const analysisSteps = [
+        "Analyzing your data needs...", 
+        "Matching OTT preferences...", 
+        "Finding best value in budget...",
+        "Selecting optimal AI Plan..."
+      ];
+      
+      let stepIndex = 0;
+      const stepText = document.getElementById('aiTypingText');
+      stepText.innerText = "Initializing AI computation...";
+      
+      const intervalId = setInterval(() => {
+          if(stepIndex < analysisSteps.length) {
+              stepText.innerText = analysisSteps[stepIndex];
+              stepIndex++;
+          }
+      }, 600);
+
+      // Computation Mock after loading
+      setTimeout(() => {
+        clearInterval(intervalId);
+        document.getElementById('aiLoadingState').classList.add('d-none');
+        
+        // AI Logic Tree
+        let finalPrice = 299;
+        let finalData = "1.5 GB/Day";
+        let finalValidity = "28 Days";
+        let finalName = "Value Package";
+        let finalPerk = "Unlimited 5G Calling";
+
+        // DATA LOGIC
+        if(userAnswers.data === '2gb') { finalData = "2.5 GB/Day"; finalPrice += 100; finalName = "Super Stream"; }
+        if(userAnswers.data === 'unlimited') { finalData = "Unlimited 5G"; finalPrice += 300; finalName = "Gamer Max 5G"; }
+        
+        // OTT LOGIC
+        if(userAnswers.ott === 'music') { finalPerk += " + AiCom Music"; finalPrice += 49; }
+        if(userAnswers.ott === 'premium') { finalPerk += " + Netflix & Prime"; finalPrice += 250; finalName = "Entertainment Hub " + (userAnswers.data === 'unlimited' ? "Pro" : ""); }
+
+        // BUDGET LOGIC
+        if(userAnswers.budget === 'budget' && finalPrice > 350) {
+            // Compromise on validity to fit budget, or lower tier slightly
+            finalValidity = "14 Days";
+            finalPrice = Math.round(finalPrice * 0.6);
+            if(finalPrice > 299) finalPrice = 299; // Cap it
+        } else if (userAnswers.budget === 'premium') {
+            // Upsell to Quarterly
+            finalValidity = "84 Days";
+            finalPrice = Math.round(finalPrice * 2.5);
+            finalName += " (Quarterly)";
+        }
+        
+        if(finalPrice < 149) finalPrice = 149;
+        if(finalPrice > 200) finalPrice = finalPrice - 1; // 299 style
+
+        // Populate Result screen
+        document.getElementById('aiPlanName').innerText = finalName;
+        document.getElementById('resData').innerText = finalData;
+        document.getElementById('resValidity').innerText = finalValidity;
+        document.getElementById('resFeatures').innerText = finalPerk;
+        
+        // Count animation
+        let currentTick = 0;
+        const priceTick = setInterval(() => {
+           currentTick += Math.ceil(finalPrice/20);
+           if(currentTick >= finalPrice) {
+               currentTick = finalPrice;
+               clearInterval(priceTick);
+           }
+           document.getElementById('aiFinalPrice').innerText = currentTick;
+        }, 20);
+        
+        // Show result
+        document.getElementById('aiResultCard').classList.remove('d-none');
+      }, 3000);
+    }
+  </script>
 </body>
-
 </html>

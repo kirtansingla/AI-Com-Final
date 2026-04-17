@@ -1,83 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>Document</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <link href="mobile-number.css" rel="stylesheet">
-    
-    <script src="2.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AiCom | Welcome to the Future</title>
+  
+  <!-- Modern Fonts & Bootstrap & FontAwesome & Custom CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="Front.css">
+  <script src="2.js" defer></script>
 </head>
+
 <body>
-   <nav class="top">
-        <div class="container top-nav flex">
-            <div class="top-left">
-               <ul type="none" class="flex">
-                <li style=" border-top:2px solid #1b53da;"><a href="#" style="color:#1b53da;">INDIVIDUAL</a></li>
-                <li><a href="#">BUSINESS</a></li>
-                <li><a href="#">INVESTOR</a></li>
-               </ul>
-            </div>
-            <div class="top-right flex">
-                <div class="explore flex"><img src="img/asset 15.svg" alt="inner img"><span>Explore AiCom</span></div>
-                <i class="fa-solid fa-circle-chevron-down fa-flip" style="color:#1b53da;"></i>
-            </div>
-        </div>
-    </nav>
-    <hr id="line-main">
-    <navbar>
-        <a href="Front.html"> <div class="logo">
-            <img class="logoimg" src="logo/logo-no-background.png" alt="company-logo" >
-          </div></a>
-        <ul id="menuList">
-            <li><a href="prepaid.html">Plans</a></li>
-            <li><a href="mobile-recharge.html">Recharge</a></li>
-            <li><a href="internetspeed.html">Net Speed</a></li>
-            <li><a href="customer.html">Help Desk</a></li>
-            <li><a href="login.html">Account</a></li>
-        </ul>
-        <div class="menu-icon">
-            <i class="fa-solid fa-bars" onclick="toggleMenu()"></i>
-        </div>
-    </navbar>
-    
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
 
+  <!-- Main Navbar -->
+  <nav class="main-navbar glass-panel sticky-nav">
+    <div class="container flex-between nav-wrapper">
+      <div class="logo">
+        <a href="Front.html">
+          <img class="logoimg" src="logo/logo-no-background.png" alt="AiCom Logo" onerror="this.src=''; this.alt='AiCom'">
+        </a>
+      </div>
+      
+      <ul id="menuList" class="nav-links flex">
+        <li><a href="prepaid.html" class="hover-underline">Plans</a></li>
+        <li><a href="mobile-recharge.html" class="hover-underline" style="color:var(--neon-cyan)">Recharge</a></li>
+        <li><a href="internetspeed.html" class="hover-underline">Net Speed</a></li>
+        <li><a href="customer.html" class="hover-underline">Help Desk</a></li>
+        <li><a href="login.html" class="btn-neon">Login <i class="fa-solid fa-arrow-right"></i></a></li>
+      </ul>
 
-    <!-- main content -->
-
-    <div class="main-content-recharge">
-
-        
-            <div class="main-content-left">
-                <div class="content-left">
-                 <span >
-                     <h3>Recharge</h1>
-                         <p id="left-p">Enter your Details to find the best prepaid plan</p>
-                 </span>
-     
-     
-                 <form id="mobileForm">
-                    <span>
-                        <input type="tel" placeholder="xxx-xxx-xxxx"   required id="mobileNo">
-                    </span>
-                
-                    <button type="submit" id="continue">Continue</button>
-                </form>
-                </div>
-     
-             </div>
-        
-        <div class="main-content-right">
-            <img src="img/bg.png">
-
-        </div>
-
+      <div class="menu-icon" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </div>
     </div>
-    
-   
-    <script src="Front.js"></script>
-    </body>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container mt-5 pt-3 mb-5">
+    <div class="glass-panel p-0 overflow-hidden" style="border-radius: 30px;">
+      <div class="row g-0 align-items-stretch">
+        <!-- Left Side: Form -->
+        <div class="col-md-6 p-5 d-flex flex-column justify-content-center">
+          <div class="badge-glow mb-3 w-50 text-center">Instant Recharge</div>
+          <h1 class="mb-3">Quick <span class="text-gradient">Recharge</span></h1>
+          <p class="mb-5 text-muted">Enter your details to find the best mobile plans and exclusive AI-curated offers instantly.</p>
+          
+          <form id="mobileForm" class="pe-md-4">
+            <div class="mb-4 position-relative">
+              <i class="fa-solid fa-mobile-screen-button position-absolute" style="top: 18px; left: 20px; color: var(--neon-cyan);"></i>
+              <input type="tel" class="glass-input w-100" style="padding-left: 50px;" placeholder="Enter 10-digit Mobile Number" required id="mobileNo" maxlength="10">
+            </div>
+            
+            <div class="mb-4">
+              <label class="form-label text-muted ms-2">Select Operator</label>
+              <div class="d-flex gap-3">
+                <div class="glass-pill active flex-fill justify-content-center cursor-pointer">AiCom</div>
+                <div class="glass-pill flex-fill justify-content-center cursor-pointer opacity-50">Others</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-gradient w-100 py-3 mt-2" id="continue">
+              Continue to Plans <i class="fa-solid fa-arrow-right ms-2"></i>
+            </button>
+          </form>
+
+          <div class="mt-4 p-3 rounded" style="background: rgba(112, 0, 255, 0.1); border: 1px dashed var(--neon-purple);">
+            <div class="d-flex align-items-center gap-3">
+              <i class="fa-solid fa-bolt fa-2x text-warning"></i>
+              <div>
+                <h6 class="mb-1 text-white">AI Cashback Magic!</h6>
+                <small class="text-muted">Recharge today and get up to ₹500 cashback based on your usage history.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Graphic/Aesthetic -->
+        <div class="col-md-6 d-none d-md-block position-relative" style="background: url('img/asset 12.3x.jpg') center/cover no-repeat; min-height: 500px;">
+          <div class="position-absolute w-100 h-100" style="background: linear-gradient(135deg, rgba(15,16,21,0.9), rgba(112,0,255,0.4)); backdrop-filter: blur(5px);"></div>
+          
+          <div class="position-relative h-100 w-100 d-flex flex-column justify-content-center align-items-center text-center p-5">
+             <i class="fa-solid fa-satellite-dish fa-4x mb-4 text-white" style="text-shadow: 0 0 20px var(--neon-cyan);"></i>
+             <h2 class="text-white">Stay Seamlessly <br>Connected</h2>
+             <p class="text-light opacity-75 mt-3">Experience hyper-fast speeds and uninterrupted calling on the nation's #1 next-gen 5G platform.</p>
+             
+             <!-- Floating Glass Badges -->
+             <div class="position-absolute glass-panel p-3" style="top: 15%; right: 10%; transform: rotate(5deg); box-shadow: 0 0 20px rgba(0,242,254,0.3);">
+                <i class="fa-solid fa-shield-halved text-success"></i> 100% Secure
+             </div>
+             <div class="position-absolute glass-panel p-3" style="bottom: 20%; left: 10%; transform: rotate(-5deg); box-shadow: 0 0 20px rgba(255,0,127,0.3);">
+                <i class="fa-solid fa-bolt text-warning"></i> Lightning Fast
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer pt-5 pb-3 glass-panel-footer mt-auto">
+    <div class="container text-center">
+      <div class="social-links mb-4">
+        <a href="#" class="glass-icon"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="glass-icon"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="glass-icon"><i class="fab fa-instagram"></i></a>
+      </div>
+      <p class="text-muted"><small>&copy; 2026 AiCom. All Rights Reserved.</small></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="Front.js"></script>
+  <script>
+    function toggleMenu(){
+        let menuList = document.getElementById("menuList");
+        if(menuList.style.maxHeight === "0px" || !menuList.style.maxHeight) {
+            menuList.style.maxHeight = "350px";
+            menuList.style.padding = "20px 0";
+        } else {
+            menuList.style.maxHeight = "0px";
+            menuList.style.padding = "0";
+        }
+    }
+  </script>
+</body>
 </html>

@@ -4,101 +4,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AiCom | Account Login</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="Front.css">
     <link rel="stylesheet" href="login.css">
-<link rel="stylesheet" href="Front.css">
-    <title>Modern Login Page</title>
 </head>
 
 <body>
-    <nav class="top">
-        <div class="container top-nav flex">
-            <div class="top-left">
-               <ul type="none" class="flex">
-                <li style=" border-top:2px solid #1b53da;"><a href="#" style="color:#1b53da;">INDIVIDUAL</a></li>
-                <li><a href="#">BUSINESS</a></li>
-                <li><a href="#">INVESTOR</a></li>
-               </ul>
-            </div>
-            <div class="top-right flex">
-                <div class="explore flex"><img src="img/asset 15.svg" alt="inner img"><span>Explore AiCom</span></div>
-                <i class="fa-solid fa-circle-chevron-down fa-flip" style="color:#1b53da;"></i>
-            </div>
+    <!-- Background Video Theme -->
+    <video autoplay loop muted playsinline class="bg-video">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-a-blue-and-pink-wave-4089-large.mp4" type="video/mp4">
+        <!-- Fallback video if the above fails -->
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-technology-network-connection-with-moving-lines-and-dots-background-27201-large.mp4" type="video/mp4">
+    </video>
+
+    <!-- Main Navbar -->
+    <nav class="main-navbar glass-panel sticky-nav w-100">
+        <div class="container flex-between nav-wrapper">
+          <div class="logo">
+            <a href="Front.html">
+              <img class="logoimg" src="logo/logo-no-background.png" alt="AiCom Logo" onerror="this.src=''; this.alt='AiCom'">
+            </a>
+          </div>
+          <ul id="menuList" class="nav-links flex m-0">
+            <li><a href="prepaid.html" class="hover-underline">Plans</a></li>
+            <li><a href="mobile-recharge.html" class="hover-underline">Recharge</a></li>
+            <li><a href="internetspeed.html" class="hover-underline">Net Speed</a></li>
+            <li><a href="customer.html" class="hover-underline">Help Desk</a></li>
+            <li><a href="login.html" class="btn-neon" style="background:var(--neon-purple); border-color:var(--neon-purple);">Account <i class="fa-solid fa-user ms-1"></i></a></li>
+          </ul>
+          <div class="menu-icon" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </div>
         </div>
     </nav>
-    <hr id="line-main">
-    <navbar>
-       <a href="Front.html"> <div class="logo">
-          <img class="logoimg" src="logo/logo-no-background.png" alt="company-logo" >
-        </div></a>
-        <ul id="menuList">
-            <li><a href="prepaid.html">Plans</a></li>
-            <li><a href="mobile-recharge.html">Recharge</a></li>
-            <li><a href="internetspeed.html">Net Speed</a></li>
-            <li><a href="customer.html">Help Desk</a></li>
-            <li><a href="login.html">Account</a></li>
-        </ul>
-        <div class="menu-icon">
-            <i class="fa-solid fa-bars" onclick="toggleMenu()"></i>
-        </div>
-    </navbar>
-    
-    
-    
 
-<div class="body-container">
-    <div class="container-login" id="container-login">
-        <div class="form-container sign-up">
-            <form>
-                <h1>Create Account</h1>
-                <div class="social-icons">
-                    <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
-                </div>
-                <span>or use your email for registration</span>
-                <input type="text" placeholder="Name" required>
-                <input type="email" placeholder="Email" required>
-                <input type="password" placeholder="Password" required>
-                <button>Sign Up</button>
-            </form>
-        </div>
-        <div class="form-container sign-in">
-            <form>
-                <h1>Sign In</h1>
-                <div class="social-icons">
-                    <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
-                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
-                </div>
-                <span>or use your email password</span>
-                <input type="email" placeholder="Email" required>
-                <input type="password" placeholder="Password" required>
-                <a href="#">Forget Your Password?</a>
-                <button>Sign In</button>
-            </form>
-        </div>
-        <div class="toggle-container">
-            <div class="toggle">
-                <div class="toggle-panel toggle-left">
-                    <h1>Welcome Back!</h1>
-                    <p>Enter your personal details to use all of site features</p>
-                    <button class="hidden" id="login">Sign In</button>
-                </div>
-                <div class="toggle-panel toggle-right">
-                    <h1>Hello, Friend!</h1>
-                    <p>Register with your personal details to use all of site features</p>
-                    <button class="hidden" id="register">Sign Up</button>
+    <div class="body-container">
+        <!-- Dynamic Glassmorphism Login Container -->
+        <div class="container-login" id="container-login">
+            
+            <div class="form-container sign-up">
+                <form>
+                    <h1>Create Account</h1>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-google"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-github"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                    <span>or use your email for registration</span>
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit">Sign Up</button>
+                </form>
+            </div>
+            
+            <div class="form-container sign-in">
+                <form>
+                    <h1>Sign In</h1>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-google"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-github"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                    <span>or use your email and password</span>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="password" placeholder="Password" required>
+                    <a href="#">Forget Your Password?</a>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+            
+            <div class="toggle-container">
+                <div class="toggle">
+                    <div class="toggle-panel toggle-left">
+                        <h1>Welcome Back!</h1>
+                        <p>Enter your personal details to access all personalized features and AI recommendations.</p>
+                        <button class="hidden" id="login">Sign In</button>
+                    </div>
+                    <div class="toggle-panel toggle-right">
+                        <h1>Hello, Friend!</h1>
+                        <p>Register to unlock a new digital experience with lightning-fast connectivity.</p>
+                        <button class="hidden" id="register">Sign Up</button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
+    <!-- Script tags -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="login.js"></script>
-    
+    <script>
+        function toggleMenu(){
+            let menuList = document.getElementById("menuList");
+            if(menuList.style.maxHeight === "0px" || !menuList.style.maxHeight) {
+                menuList.style.maxHeight = "350px";
+                menuList.style.padding = "20px 0";
+            } else {
+                menuList.style.maxHeight = "0px";
+                menuList.style.padding = "0";
+            }
+        }
+    </script>
 </body>
 
 </html>

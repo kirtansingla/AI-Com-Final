@@ -1,111 +1,139 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title></title>
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="customer.css">
-    <!-- Fontawesome icon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" integrity="sha512-+4zCK9k+qNFUR5X+cKL9EIR+ZOhtIloNl9GIKS57V1MyNsYpYcUrUeQc9vNfzsWfV28IaLL3i96P9sdNyeRssA==" crossorigin="anonymous" />
-  </head>
-  <body>
-    <!-- <header class="header-container">
-        <div class="header-content">
-          <a href="Front.html"><img id="header-logo" src="logo/logo-no-background.png"  /></a>
-          
-        </div>
-      </header> -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AiCom | Intelligent Help Desk</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="Front.css">
+</head>
 
-    <section class = "contact-section">
-      <div class = "contact-bg">
-        <h3>Get in Touch with Us</h3>
-        <h2>contact us</h2>
-        <div class = "line">
-          <div></div>
-          <div></div>
-          <div></div>
+<body>
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orb orb-1" style="top: 20%; left: 60%;"></div>
+  <div class="ambient-orb orb-2" style="bottom: 20%; right: 50%;"></div>
+
+  <nav class="main-navbar glass-panel sticky-nav">
+    <div class="container flex-between nav-wrapper">
+      <div class="logo">
+        <a href="Front.html">
+          <img class="logoimg" src="logo/logo-no-background.png" alt="AiCom Logo" onerror="this.src=''; this.alt='AiCom'">
+        </a>
+      </div>
+      <ul id="menuList" class="nav-links flex">
+        <li><a href="prepaid.html" class="hover-underline">Plans</a></li>
+        <li><a href="mobile-recharge.html" class="hover-underline">Recharge</a></li>
+        <li><a href="internetspeed.html" class="hover-underline">Net Speed</a></li>
+        <li><a href="customer.html" class="hover-underline" style="color:var(--neon-cyan)">Help Desk</a></li>
+        <li><a href="login.html" class="btn-neon">Login <i class="fa-solid fa-arrow-right"></i></a></li>
+      </ul>
+      <div class="menu-icon" onclick="toggleMenu()"><i class="fa-solid fa-bars-staggered"></i></div>
+    </div>
+  </nav>
+
+  <div class="container mt-5 pt-3 mb-5">
+    <div class="text-center mb-5">
+      <div class="badge-glow mb-2">24/7 Smart Support</div>
+      <h1>Intelligent <span class="text-gradient">Help Desk</span></h1>
+      <p>Need assistance? Contact our team or let our AI instantly resolve your query.</p>
+    </div>
+
+    <div class="row g-4">
+      
+      <!-- Contact Info -->
+      <div class="col-lg-4">
+        <div class="glass-panel p-4 h-100 text-start">
+          <h4 class="mb-4">Get In <span class="text-gradient">Touch</span></h4>
+          
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="icon-circle flex-shrink-0" style="width: 50px; height: 50px; margin: 0;"><i class="fa-solid fa-phone text-white"></i></div>
+            <div class="text-start"><h6 class="mb-1 text-white">Phone No.</h6><p class="mb-0">+91-9*92-2*92*-2</p></div>
+          </div>
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="icon-circle flex-shrink-0" style="width: 50px; height: 50px; margin: 0;"><i class="fa-solid fa-envelope text-white"></i></div>
+            <div class="text-start"><h6 class="mb-1 text-white">E-mail</h6><p class="mb-0">support@aicom.in</p></div>
+          </div>
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="icon-circle flex-shrink-0" style="width: 50px; height: 50px; margin: 0;"><i class="fa-solid fa-location-dot text-white"></i></div>
+            <div class="text-start"><h6 class="mb-1 text-white">Address</h6><p class="mb-0">Karol Bagh, New-Delhi, India</p></div>
+          </div>
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="icon-circle flex-shrink-0" style="width: 50px; height: 50px; margin: 0;"><i class="fa-solid fa-clock text-white"></i></div>
+            <div class="text-start"><h6 class="mb-1 text-white">Business Hours</h6><p class="mb-0">Mon - Fri (9 AM - 5 PM)</p></div>
+          </div>
+
+          <div class="social-links mt-5">
+             <a href="#" class="glass-icon"><i class="fa-brands fa-whatsapp"></i></a>
+             <a href="#" class="glass-icon"><i class="fab fa-facebook-f"></i></a>
+             <a href="#" class="glass-icon"><i class="fab fa-twitter"></i></a>
+          </div>
         </div>
-        <!-- <p class = "text">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Assumenda iste facilis quos impedit fuga nobis modi debitis laboriosam velit reiciendis quisquam alias corporis, maxime enim, optio ab dolorum sequi qui.</p> -->
       </div>
 
-
-      <div class = "contact-body">
-        <div class = "contact-info">
-          <div>
-            <span><i class = "fas fa-mobile-alt"></i></span>
-            <span>Phone No.</span>
-            <span class = "text">+91-9*92-2*92*-2</span>
-          </div>
-          <div>
-            <span><i class = "fas fa-envelope-open"></i></span>
-            <span>E-mail</span>
-            <span class = "text">AICom@gmail.com</span>
-          </div>
-          <div>
-            <span><i class = "fas fa-map-marker-alt"></i></span>
-            <span>Address</span>
-            <span class = "text">Karol Bagh, New-Delhi, India</span>
-          </div>
-          <div>
-            <span><i class = "fas fa-clock"></i></span>
-            <span>Opening Hours</span>
-            <span class = "text">Monday - Friday (9:00 AM to 5:00 PM)</span>
-          </div>
-        </div>
-
-        <div class = "contact-form">
-          <form id="dataForm">
-            <div>
-              <input type = "text" class = "form-control" placeholder="First Name" id="name">
-              <input type = "text" class = "form-control" placeholder="Last Name">
+      <!-- Contact Form & map-->
+      <div class="col-lg-8">
+        <div class="glass-panel p-4 p-md-5 h-100">
+          <form id="dataForm" class="mb-5">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="glass-input w-100" placeholder="First Name" id="name" required>
+              </div>
+              <div class="col-md-6">
+                <input type="text" class="glass-input w-100" placeholder="Last Name">
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="glass-input w-100" id="email" placeholder="E-mail" required>
+              </div>
+              <div class="col-md-6">
+                <input type="tel" class="glass-input w-100" placeholder="Phone Number">
+              </div>
+              <div class="col-12 mt-3">
+                <textarea rows="4" class="glass-input w-100" id="issue" placeholder="Describe your issue..." required></textarea>
+              </div>
+              <div class="col-12 mt-4 text-end">
+                <button type="submit" class="btn-gradient w-md-25 py-2 px-5" id="submit">Send Message <i class="fa-solid fa-paper-plane ms-2"></i></button>
+              </div>
             </div>
-            <div>
-              <input type = "email" class = "form-control" placeholder="E-mail">
-              <input type = "text" class = "form-control" placeholder="Phone">
-            </div>
-            <textarea rows = "5" placeholder="Message" class = "form-control"></textarea>
-            <input type = "submit" class = "send-btn" value = "submit" id="submit">
           </form>
 
-          <div>
-            <img src = "img/contact-png.png" alt = "">
+          <h5 class="mb-3">Find Us <span class="text-gradient">Locally</span></h5>
+          <div class="rounded-4 overflow-hidden" style="height: 250px; border: 1px solid var(--glass-border);">
+             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3437.234!2d76.657!3d30.516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fc32344a6e2d7%3A0x81b346dee91799ca!2sChitkara%20University!5e0!3m2!1sen!2sin!4v1729831311541" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg);" allowfullscreen="" loading="lazy"></iframe>
           </div>
         </div>
       </div>
 
-      <div class = "map">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30767694.11883084!2d60.92944751922805!3d19.72019948337311!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30635ff06b92b791%3A0xd78c4fa1854213a6!2sIndia!5e0!3m2!1sen!2sin!4v1729831311541!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
+    </div>
+  </div>
 
-      <div class = "contact-footer">
-        <h3>Follow Us</h3>
-        <div class = "social-links">
-          <a href = "#" class = "fab fa-facebook-f"></a>
-          <a href = "#" class = "fab fa-twitter"></a>
-          <a href = "#" class = "fab fa-instagram"></a>
-          <a href = "#" class = "fab fa-linkedin"></a>
-          <a href = "#" class = "fab fa-youtube"></a>
-        </div>
-      </div>
-    </section>
-    <script>
+  <footer class="footer pt-5 pb-3 py-4 glass-panel-footer mt-auto">
+    <div class="container text-center"><p class="text-muted mb-0"><small>&copy; 2026 AiCom.</small></p></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function toggleMenu(){
+        let menuList = document.getElementById("menuList");
+        if(menuList.style.maxHeight === "0px" || !menuList.style.maxHeight) {
+            menuList.style.maxHeight = "350px";
+            menuList.style.padding = "20px 0";
+        } else {
+            menuList.style.maxHeight = "0px";
+            menuList.style.padding = "0";
+        }
+    }
+
     document.getElementById('dataForm').addEventListener('submit', function(event) {
       event.preventDefault(); 
-
-      
       const name = document.getElementById('name').value;
-      const email = document.getElementById('email').value;
-      const issue = document.getElementById('issue').value;
-
-    
-      const confirmationMessage = Thank you,${name}! Your issue has been submitted successfully.;
+      const confirmationMessage = `Thank you, ${name}! Your issue has been submitted successfully to the AiCom tech team.`;
       
       this.reset();
-
       alert(confirmationMessage);
     });
-      </script>
-  </body>
+  </script>
+</body>
 </html>

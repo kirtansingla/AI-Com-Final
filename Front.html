@@ -4,246 +4,259 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hemburger Menu | Code Mentor</title>
+  <title>AiCom | Welcome to the Future</title>
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap & FontAwesome -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
   <link rel="stylesheet" href="Front.css">
+  
   <script src="3.js" defer></script>
 </head>
 
 <body>
-  <nav class="top">
-    <div class="container top-nav flex">
-        <div class="top-left">
-           <ul type="none" class="flex">
-            <li style=" border-top:2px solid #1b53da;"><a href="#" style="color:#1b53da;">INDIVIDUAL</a></li>
-            <li><a href="#">BUSINESS</a></li>
-            <li><a href="#">INVESTOR</a></li>
-           </ul>
-        </div>
-        <div class="top-right flex">
-            <div class="explore flex"><img src="img/asset 15.svg" alt="inner img"><span>Explore AiCom</span></div>
-            <i class="fa-solid fa-circle-chevron-down fa-flip" style="color:#1b53da;"></i>
-        </div>
-    </div>
-</nav>
-<hr id="line-main">
-<navbar>
-    <div class="logo">
-        <img class="logoimg" src="logo/logo-no-background.png" alt="company-logo" >
-    </div>
-    <ul id="menuList">
-        <li><a href="prepaid.html">Plans</a></li>
-        <li><a href="mobile-recharge.html">Recharge</a></li>
-        <li><a href="internetspeed.html">Net Speed</a></li>
-        <li><a href="customer.html">Help Desk</a></li>
-        <li><a href="login.html">Login</a></li>
-    </ul>
-    <div class="menu-icon">
-        <i class="fa-solid fa-bars" onclick="toggleMenu()"></i>
-    </div>
-</navbar>
-<script>let menuList = document.getElementById("menuList")
-  menuList.style.maxHeight = "0px";
-  
-  function toggleMenu(){
-      if(menuList.style.maxHeight == "0px")
-      {
-          menuList.style.maxHeight = "300px";
-      }
-      else{
-          menuList.style.maxHeight = "0px";
-      }
-  }
-</script>
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
 
-
-  <!-- spacer -->
-
-  <div class="spacer">
-    <div class="content">
-      <h1>AiCom is all that you need!</h1>
-      <h3>Get Customizable plans for Mobile, DTH, Wi-Fi and 16+ OTTs</h3>
-    </div>
-    <img src="img/asset 12.3x.jpg" alt="">
-  </div>
-
-
-  <!-- recharge -->
-  <div class="recharge">
-    <div class="container">
-      <span class="head flex">Recharge or pay bills</span>
-      <div class="options">
-        <ul type="none" class="flex">
-          <li><a href="#" id="prepaid"><img src="img/asset 33.svg" alt="">Prepaid</a></li>
-          <li><a href="#" id="postpaid"><img src="img/asset 29.svg" alt="">Postpaid</a></li>
-          <li><a href="#" id="dth"><img src="img/asset 30.svg" alt="">&nbsp;DTH</a></li>
-          <li><a href="#" id="wifi"><img src="img/asset 31.svg" alt="">&nbsp;Wi-Fi</a></li>
-        </ul>
-      </div></span>
-      <div class="container-in">
-        <input type="number" maxlength="10" placeholder="Enter mobile number">
-        <button><span>RECHARGE</h4>
-      </div>
-    </div>
-  </div>
-
-  <!-- blue strip-->
-  <div class="blue-strip">
-    <span id="blue-strip-content"> Free 2 GB data coupons on select recharges via Thanks app</span>
-    <buttton class="blue-btn">Getapp</buttton>
-  </div>
-  <!-- BUY A NEW CONNECTION-->
-  <div class="connection">
-
-    <span class="head-connection flex"">Buy a new connection</span>
-        <div class=" varities">
-      <ul type="none" class="flex">
-        <li><a href="#"><img src="img/asset 33.svg" alt=""></a>
-          <h6>Prepaid</h6>
-        </li>
-        <li><a href="#"><img src="img/asset 29.svg" alt=""></a>
-          <h6>Postpaid</h6>
-        </li>
-        <li><a href="#"><img src="img/asset 30.svg" alt=""></a>
-          <h6 class="h6-p">DTH</h6>
-        </li>
-        <li><a href="#"><img src="img/asset 31.svg" alt=""></a>
-          <h6 class="h6-p">Wi-Fi</h6>
-        </li>
-
+  <!-- Top Micro Nav -->
+  <nav class="top-nav-micro glass-panel">
+    <div class="container flex-between">
+      <ul class="top-links flex">
+        <li class="active"><a href="#">INDIVIDUAL</a></li>
+        <li><a href="#">BUSINESS</a></li>
+        <li><a href="#">INVESTOR</a></li>
       </ul>
-  </div>
-
-
-  </div>
-
-  <!-- slider -->
-  <div class="card-slider">
-    <div class="card-slider-header">
-      <h1>Recommended for you</h1>
-    </div>
-    <div id="carouselExampleIndicators" class="carousel slide">
-      <div class="carousel-indicators">
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
-          aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
-          aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
-          aria-label="Slide 3"></button>
+      <div class="top-right badge-glow flex">
+        <img src="img/asset 15.svg" width="16" alt="explore" onerror="this.style.display='none'">
+        <span>Explore AiCom</span>
       </div>
-      <div class="carousel-inner">
+    </div>
+  </nav>
+
+  <!-- Main Navbar -->
+  <nav class="main-navbar glass-panel sticky-nav">
+    <div class="container flex-between nav-wrapper">
+      <div class="logo">
+        <img class="logoimg" src="logo/logo-no-background.png" alt="AiCom Logo" onerror="this.src=''; this.alt='AiCom'">
+      </div>
+      
+      <ul id="menuList" class="nav-links flex">
+        <li><a href="prepaid.html" class="hover-underline">Plans</a></li>
+        <li><a href="mobile-recharge.html" class="hover-underline">Recharge</a></li>
+        <li><a href="internetspeed.html" class="hover-underline">Net Speed</a></li>
+        <li><a href="customer.html" class="hover-underline">Help Desk</a></li>
+        <li><a href="login.html" class="btn-neon">Login <i class="fa-solid fa-arrow-right"></i></a></li>
+      </ul>
+
+      <div class="menu-icon" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="container">
+    <div class="hero-section glass-panel flex-between mt-4">
+      <div class="hero-content">
+        <div class="badge-glow mb-3">#TheFutureIsHere</div>
+        <h1>AiCom is all that <span class="text-gradient">you need!</span></h1>
+        <p>Get Customizable plans for Mobile, DTH, Wi-Fi and 16+ OTTs powered by Next-Gen Tech.</p>
+        <button class="btn-gradient action-btn mt-4">Get Started <i class="fa-solid fa-rocket ms-2"></i></button>
+      </div>
+      <div class="hero-image">
+        <img src="img/asset 12.3x.jpg" alt="Hero" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+
+  <!-- Recharge & Pay Bills -->
+  <div class="container mt-5">
+    <div class="recharge-section glass-panel text-center p-5">
+      <h2 class="section-title">Recharge or <span class="text-gradient">Pay Bills</span></h2>
+      <div class="options-pills flex-center mt-4">
+        <a href="#" class="glass-pill active"><img src="img/asset 33.svg" alt="" onerror="this.style.display='none'">Prepaid</a>
+        <a href="#" class="glass-pill"><img src="img/asset 29.svg" alt="" onerror="this.style.display='none'">Postpaid</a>
+        <a href="#" class="glass-pill"><img src="img/asset 30.svg" alt="" onerror="this.style.display='none'">DTH</a>
+        <a href="#" class="glass-pill"><img src="img/asset 31.svg" alt="" onerror="this.style.display='none'">Wi-Fi</a>
+      </div>
+      <div class="input-glow-wrapper mt-4">
+        <input type="number" class="glass-input" maxlength="10" placeholder="Enter mobile number">
+        <button class="btn-gradient submit-btn">RECHARGE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Neon Strip Promo -->
+  <div class="container mt-5">
+    <div class="neon-strip glass-panel flex-between">
+      <div class="flex">
+        <i class="fa-solid fa-gift fa-bounce me-3" style="color: #ff007f; font-size: 1.5rem;"></i>
+        <span><strong>Exclusive Offer:</strong> Free 2 GB data coupons on select recharges via AiCom app!</span>
+      </div>
+      <button class="btn-outline-neon">Get App</button>
+    </div>
+  </div>
+
+  <!-- Buy New Connection -->
+  <div class="container mt-5">
+    <h2 class="section-title text-center mb-4">Buy a <span class="text-gradient">New Connection</span></h2>
+    <div class="connection-grid">
+      <div class="glass-card hover-lift">
+        <div class="icon-circle"><img src="img/asset 33.svg" alt="" onerror="this.style.display='none'"></div>
+        <h4>Prepaid</h4>
+        <p>Instant Activation</p>
+      </div>
+      <div class="glass-card hover-lift">
+        <div class="icon-circle"><img src="img/asset 29.svg" alt="" onerror="this.style.display='none'"></div>
+        <h4>Postpaid</h4>
+        <p>Premium Benefits</p>
+      </div>
+      <div class="glass-card hover-lift">
+        <div class="icon-circle"><img src="img/asset 30.svg" alt="" onerror="this.style.display='none'"></div>
+        <h4>DTH</h4>
+        <p>4K Entertainment</p>
+      </div>
+      <div class="glass-card hover-lift">
+        <div class="icon-circle"><img src="img/asset 31.svg" alt="" onerror="this.style.display='none'"></div>
+        <h4>Wi-Fi</h4>
+        <p>Hyper Fast Speeds</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recommended Slider -->
+  <div class="container mt-5 mb-5">
+    <h2 class="section-title text-center mb-4">Recommended <span class="text-gradient">For You</span></h2>
+    
+    <div id="recommendedCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner glass-panel rounded-pills-carousel p-4">
+        <!-- Slide 1 -->
         <div class="carousel-item active">
-          <div class="card" ">
-          <div class=" image-wraper"><img src="img/asset 2.jpeg" alt="...">
+          <div class="row align-items-center">
+            <div class="col-md-5">
+              <img src="img/asset 2.jpeg" class="d-block w-100 rounded-3" alt="..." onerror="this.style.display='none'">
+            </div>
+            <div class="col-md-7 mt-3 mt-md-0">
+              <h3 class="text-gradient">AiCom Fiber</h3>
+              <p class="text-muted">Enjoy unlimited Wi-Fi at ₹999. Up to 200 Mbps speed, unlimited calls & premium 16+ OTT apps included in your bundle.</p>
+              <button class="btn-gradient mt-2">Learn More</button>
+            </div>
           </div>
-          <div class="card-body">
-            <h5 class="card-title">Fiber</h5>
-            <p class="card-text">Enjoy unlimited wi-fi at ₹999 Up to 200 Mbps speed, unlimited calls & OTT apps</p>
-            <a href="#" class="btn btn-primary">Learn more</a>
+        </div>
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="row align-items-center">
+            <div class="col-md-5">
+              <img src="img/asset 3.webp" class="d-block w-100 rounded-3" alt="..." onerror="this.style.display='none'">
+            </div>
+            <div class="col-md-7 mt-3 mt-md-0">
+              <h3 class="text-gradient">AiCom Postpaid</h3>
+              <p class="text-muted">Get a superior network at just ₹549. 75 GB data rollover with no daily limit & access to top OTT entertainment apps.</p>
+              <button class="btn-gradient mt-2">Activate Now</button>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <div class="row align-items-center">
+            <div class="col-md-5">
+              <img src="img/asset 4.jpeg" class="d-block w-100 rounded-3" alt="..." onerror="this.style.display='none'">
+            </div>
+            <div class="col-md-7 mt-3 mt-md-0">
+              <h3 class="text-gradient">AiCom Prepaid</h3>
+              <p class="text-muted">Enjoy high-speed, seamless 5G network. Free home delivery of SIM & quick e-KYC digital activation within minutes.</p>
+              <button class="btn-gradient mt-2">View Plans</button>
+            </div>
           </div>
         </div>
       </div>
-      <div class="carousel-item">
-        <div class="card" ">
-          <div class=" image-wraper"> <img src="img/asset 3.webp" alt="...">
+      <button class="carousel-control-prev" type="button" data-bs-target="#recommendedCarousel" data-bs-slide="prev">
+        <div class="glass-control"><i class="fa-solid fa-chevron-left"></i></div>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#recommendedCarousel" data-bs-slide="next">
+        <div class="glass-control"><i class="fa-solid fa-chevron-right"></i></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Map Section -->
+  <div class="container mt-5 mb-5 align-items-center text-center">
+    <h2 class="section-title mb-4">Find the Best <span class="text-gradient">Coverage</span></h2>
+    <div class="map-container glass-panel p-2">
+      <iframe class="glass-iframe" 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3437.174971799972!2d76.65720287466726!3d30.51609109607209!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fc32344a6e2d7%3A0x81b346dee91799ca!2sChitkara%20University!5e0!3m2!1sen!2sin!4v1729702105909!5m2!1sen!2sin" 
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer mt-5 pt-5 pb-3 glass-panel-footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-3 col-md-6 footer-col">
+          <img src="logo/logo-no-background.png" width="180" style="margin-bottom: 20px;" alt="logo" onerror="this.style.display='none'">
+          <p class="text-muted">Empowering your digital life with next-gen AI connectivity.</p>
         </div>
-        <div class="card-body">
-          <h5 class="card-title">Postpaid</h5>
-          <p class="card-text">Get a superior network at just ₹549 75 GB data with no daily limit & top OTT apps</p>
-          <a href="#" class="btn btn-primary">Buy Now</a>
-        </div>
-      </div>
-    </div>
-    <div class="carousel-item">
-      <div class="card" ">
-          <div class=" image-wraper"> <img src="img/asset 4.jpeg" alt="...">
-      </div>
-      <div class="card-body">
-        <h5 class="card-title">Prepaid</h5>
-        <p class="card-text">Enjoy high-speed, seamless network Home delivery of SIM & Quick activation</p>
-        <a href="#" class="btn btn-primary">Learn more</a>
-      </div>
-    </div>
-  </div>
-  </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
-  </button>
-  </div>
-  </div>
-  <!-- map section -->
-  <div class="map-box">
-    <h1>
-      Find the best Wi-Fi plan for you
-    </h1>
-    <div class="map">
-      <iframe class="i-frame"
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3437.174971799972!2d76.65720287466726!3d30.51609109607209!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fc32344a6e2d7%3A0x81b346dee91799ca!2sChitkara%20University!5e0!3m2!1sen!2sin!4v1729702105909!5m2!1sen!2sin"
-        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-
-
-    </div>
-
-  </div>
-  <br>
-  <br>
-  <br>
-  <!-- footer -->
-
-  <footer class="footer">
-    <div class="container-footer">
-      <div class="row">
-        <div class="footer-col">
-          <h4>company</h4>
+        <div class="col-lg-3 col-md-6 footer-col">
+          <h4>Company</h4>
           <ul>
-            <li><a href="#">about us</a></li>
-            <li><a href="#">our services</a></li>
-            <li><a href="#">privacy policy</a></li>
-            <li><a href="#">affiliate program</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Services</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Affiliate Program</a></li>
           </ul>
         </div>
-        <div class="footer-col">
-          <h4>Help At Hand</h4>
+        <div class="col-lg-3 col-md-6 footer-col">
+          <h4>Help & Support</h4>
           <ul>
             <li><a href="#">Check Coverage</a></li>
-            <li><a href="#">Wi-Fi FAQs</a></li>
-            <li><a href="#">DTH FAQs</a></li>
-            <li><a href="#">Stores near me</a></li>
-            <li><a href="#">payment options</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Stores Near Me</a></li>
+            <li><a href="#">Payment Options</a></li>
           </ul>
         </div>
-        <div class="footer-col">
-          <h4>New Connections</h4>
-          <ul>
-            <li><a href="#">Buy DTH New Connection</a></li>
-            <li><a href="#">Buy Prepaid New Connection</a></li>
-            <li><a href="#">Buy Xstream Box</a></li>
-            <li><a href="#">International Roaming</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>follow us</h4>
-          <div class="social-links">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <div class="col-lg-3 col-md-6 footer-col">
+          <h4>Connect With Us</h4>
+          <div class="social-links mt-3">
+            <a href="#" class="glass-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="glass-icon"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="glass-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="glass-icon"><i class="fab fa-linkedin-in"></i></a>
           </div>
         </div>
+      </div>
+      <div class="text-center mt-5 pt-3 border-top border-secondary text-muted">
+        <small>&copy; 2026 AiCom. All Rights Reserved.</small>
       </div>
     </div>
   </footer>
 
-
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="Front.js"></script>
-  <script src="https://kit.fontawesome.com/f8e1a90484.js" crossorigin="anonymous"></script>
+  
+  <script>
+    // Handle Mobile Menu
+    let menuList = document.getElementById("menuList");
+    menuList.style.maxHeight = "0px";
+    
+    function toggleMenu(){
+        if(menuList.style.maxHeight == "0px") {
+            menuList.style.maxHeight = "350px";
+            menuList.style.padding = "20px 0";
+        } else {
+            menuList.style.maxHeight = "0px";
+            menuList.style.padding = "0";
+        }
+    }
+  </script>
 </body>
-
 </html>
